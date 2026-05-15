@@ -6,8 +6,10 @@ or any remote MCP client can connect.
 import os
 import json
 import boto3
+import uvicorn
 from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 
 load_dotenv()
 
@@ -17,7 +19,12 @@ ec2_client = boto3.client("ec2", region_name=AWS_REGION)
 ec2_resource = boto3.resource("ec2", region_name=AWS_REGION)
 s3_client = boto3.client("s3", region_name=AWS_REGION)
 
-mcp = FastMCP("aws-cloud-mcp-server")
+mcp = FastMCP(
+    "aws-cloud-mcp-server",
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=False,
+    ),
+)
 
 # ─────────────────────────────────────────────
 # EC2 TOOLS
@@ -426,6 +433,7 @@ def get_account_summary() -> str:
 if __name__ == "__main__":
     transport = os.getenv("MCP_TRANSPORT", "stdio")
     if transport == "sse":
-        mcp.run(transport="sse", host="0.0.0.0", port=8080)
+        app = mcp.sse_app()
+        uvicorn.run(app, host="0.0.0.0", port=8080)
     else:
         mcp.run(transport="stdio")
