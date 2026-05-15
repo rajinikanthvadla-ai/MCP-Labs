@@ -1,0 +1,25 @@
+---
+description: Never use em dashes in any generated content
+alwaysApply: true
+---
+
+# No Em Dashes
+
+Never use em dashes (the long dash character). Use a regular hyphen (-) or spaced hyphen ( - ) instead.
+
+- Do not use: `—`
+- Use instead: `-` or ` - `
+
+Examples:
+
+```
+# Bad
+This is important — do not skip it
+Slack, Google Drive, and databases — all connected
+
+# Good
+This is important - do not skip it
+Slack, Google Drive, and databases - all connected
+```
+
+This applies to all files: code, markdown, READMEs, comments, Notion content, and any other generated text.
